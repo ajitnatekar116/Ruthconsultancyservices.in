@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruth Consultancy Services | EdTech Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --deep: #112240;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f8f4ec;
+    --warm: #fdf6e8;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(17,34,64,0.9) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 8% 80px;
+    max-width: 760px;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 18px; border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 14px 32px; background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; bottom: 0; right: 0;
+    padding: 3rem 8%;
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 8%; }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--muted);
+    line-height: 1.8; max-width: 600px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm); }
+  .services-header { margin-bottom: 4rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 3px solid transparent;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.7;
+  }
+  .service-tags {
+    margin-top: 1.5rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    background: var(--cream); color: var(--navy);
+    padding: 4px 10px; border-radius: 2px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  #about .section-title { color: var(--white); }
+  #about .section-desc { color: rgba(255,255,255,0.6); }
+  .about-founder {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem;
+  }
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .founder-title {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+  }
+  .founder-bio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .awards-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .awards-list li {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+  }
+  .awards-list li::before {
+    content: '✦';
+    color: var(--gold); font-size: 0.6rem; margin-top: 3px; flex-shrink: 0;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--cream); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .product-card {
+    background: var(--white);
+    padding: 2rem;
+    border-left: 4px solid var(--gold);
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateX(6px); }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .product-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--deep);
+    color: var(--white);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 700px; margin: 0 auto 3rem;
+  }
+  .contact-item {
+    padding: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--gold); }
+  .contact-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .contact-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .contact-value { font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 8%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+  }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; max-width: 320px; }
+    .hero-stats { position: static; padding: 2rem 8%; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    section { padding: 70px 6%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ruth <span>Consultancy</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">EdTech · Education · Excellence</div>
+    <h1>Transforming Education<br>for <em>Tomorrow's India</em></h1>
+    <p class="hero-sub">Ruth Consultancy Services bridges the gap between education and industry — through EdTech products, e-learning platforms, and training programmes that empower students and professionals alike.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn-gold">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">10+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Awards Won</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1000+</span>
+      <span class="stat-label">Students Mentored</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="section-desc">End-to-end educational and consulting solutions designed to accelerate learning outcomes and institutional excellence.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎓</div>
+      <div class="service-title">NEET & IIT-JEE Coaching</div>
+      <p class="service-desc">Expert Physics coaching for competitive exam aspirants — high-yield study materials, mock-test frameworks, and personalised mentoring to build exam temperament and concept clarity.</p>
+      <div class="service-tags">
+        <span class="tag">Physics</span><span class="tag">NEET</span><span class="tag">IIT-JEE</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💻</div>
+      <div class="service-title">Software Training</div>
+      <p class="service-desc">Industry-relevant programming training in C++, Java, and Python for students and working professionals seeking to upskill and enter the digital economy.</p>
+      <div class="service-tags">
+        <span class="tag">C++</span><span class="tag">Java</span><span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <div class="service-title">E-Learning Platforms</div>
+      <p class="service-desc">Custom distance learning and online education solutions via the Ruth Consultancy Services Education App — accessible, scalable, and built for India's diverse learner base.</p>
+      <div class="service-tags">
+        <span class="tag">EdTech</span><span class="tag">Distance Learning</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📞</div>
+      <div class="service-title">BPO Training</div>
+      <p class="service-desc">Comprehensive inbound and outbound BPO coaching — communication skills, process training, and customer handling for call-centre and customer service professionals.</p>
+      <div class="service-tags">
+        <span class="tag">Inbound</span><span class="tag">Outbound</span><span class="tag">CX</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📣</div>
+      <div class="service-title">Digital Marketing</div>
+      <p class="service-desc">Strategic digital marketing services for educational institutions, startups, and enterprises — from brand-building campaigns to performance marketing across digital channels.</p>
+      <div class="service-tags">
+        <span class="tag">SEO</span><span class="tag">Social Media</span><span class="tag">Branding</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏫</div>
+      <div class="service-title">Academic Consulting</div>
+      <p class="service-desc">Institutional consulting for schools and colleges — curriculum planning, faculty development, academic administration, and operational excellence for educational organisations.</p>
+      <div class="service-tags">
+        <span class="tag">Curriculum</span><span class="tag">Administration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-label">Our Founder</div>
+    <h2 class="section-title">Led by an Award-Winning Educator & Entrepreneur</h2>
+    <p class="section-desc">Ruth Consultancy Services was born from a vision to make quality education accessible, impactful, and industry-aligned — across every corner of India.</p>
+    <br>
+    <p class="section-desc">From polytechnic classrooms in Yadgir to keynote podiums in Bangalore, Pune, and Secunderabad — our founder's journey reflects a relentless commitment to transforming how India prepares for the future.</p>
+  </div>
+  <div class="about-founder reveal">
+    <div class="founder-name">Dr. Ajit Kumar</div>
+    <div class="founder-title">Founder & CEO · Ruth EduTech LLP · Ruth Publications · Ruth Consultancy Services</div>
+    <p class="founder-bio">Mechanical Engineer, Physics Educator, and Researcher with 10+ years across polytechnics, K-12, and competitive exam coaching. Published author, keynote speaker, and recipient of 15+ national & international honours.</p>
+    <ul class="awards-list">
+      <li>Dr. Sarvepalli Radhakrishnan Memorial National Award 2025 — Excellence in Modern Pedagogy</li>
+      <li>Guru Ratna Teachers Award in PGT Physics 2024 — AMET University, Chennai</li>
+      <li>Honorary Doctorate — World Peace Institute of United Nations (WPIUN)</li>
+      <li>Innovative Academic Leader of the Year — American Study Abroad Education Awards</li>
+      <li>Rabindra Ratna Puraskar 2024 in Education — Veryil Foundation, Kerala</li>
+      <li>Profile Published — London Horizon Magazine 2025</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="reveal">
+    <div class="section-label">Our Ecosystem</div>
+    <h2 class="section-title">Ruth Group of Companies</h2>
+    <p class="section-desc">Three distinct ventures, one unified mission — to educate, empower, and innovate.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-name">Ruth EduTech LLP</div>
+      <p class="product-desc">Building and operating digital education platforms, software training programmes, and BPO coaching solutions for students and professionals across India.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-name">Ruth Publications</div>
+      <p class="product-desc">Authoring and publishing high-quality textbooks — including Physics for 10th Std CBSE, Environmental Science for 5th Standard, and upcoming Thermal Engineering for diploma students.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-name">Ruth Consultancy Services</div>
+      <p class="product-desc">End-to-end consulting for schools, coaching institutes, and corporates spanning academic operations, digital marketing, international projects, and e-learning platforms.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-name">Education App</div>
+      <p class="product-desc">The Ruth Consultancy Services Education App — a distance learning platform connecting students with expert faculty for competitive exam prep and skill development.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-name">International Projects</div>
+      <p class="product-desc">Managing cross-border projects in sales & marketing, medical supplements, solar energy, and IVA campaigns — bringing global partnerships to Indian education.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-name">Research & Publishing</div>
+      <p class="product-desc">Active researcher with publications in IJRAMT, IJATES, and astrophysics conference proceedings. Editorial board member and peer reviewer for multiple international journals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Reach Out</div>
+  <h2 class="section-title">Let's Build Something Together</h2>
+  <p class="section-desc">We welcome opportunities in Physics Education, EdTech Leadership, Academic Administration, and Research Collaboration.</p>
+  <div class="contact-grid">
+    <div class="contact-item reveal">
+      <div class="contact-icon">📞</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-value">+91 7975226891</div>
+    </div>
+    <div class="contact-item reveal">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value">ajitnatekar116@gmail.com</div>
+    </div>
+    <div class="contact-item reveal">
+      <div class="contact-icon">📍</div>
+      <div class="contact-label">Location</div>
+      <div class="contact-value">Yadgir, Karnataka</div>
+    </div>
+  </div>
+  <a href="mailto:ajitnatekar116@gmail.com" class="btn-gold">Send Us a Message</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ruth Consultancy Services</div>
+  <div class="footer-copy">© 2025 Ruth EduTech LLP. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+</body>
+</html>
